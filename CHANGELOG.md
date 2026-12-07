@@ -5,6 +5,7 @@ matching the pushed tag as that GitHub release's notes, so add an entry here bef
 
 ## Unreleased
 
+- **Lighter card indicator:** the colored line or dot on each comment card is lighter on a light theme (a soft tint of the comment's color instead of a dark stripe) and full-strength, not dimmed, on a dark theme.
 - **Three new color schemes:** **Flexoki** (muted, ink-like colors), **Catppuccin** (pastel colors), and **Highlighter** (bright, solid marker colors), each with light and dark palettes. Pick one under **Color scheme** in settings; the README lists every color code.
 - **PDF export:** a comment near the bottom of a page is no longer cut in half across the page break. Crowded comments are no longer pulled up toward their text (that was what let a comment straddle the break); they stack below one another instead.
 - **Suggestions on/off:** a new **Suggestions** setting turns the suggestion features off. While it's off, Suggesting mode is unavailable (typing always edits directly), and its status bar item, ribbon button, and commands are hidden. Suggestions already in your notes still show and can be accepted or rejected from their cards.

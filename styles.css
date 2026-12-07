@@ -1796,17 +1796,28 @@ body.dc-hide-author .dc-entry__author {
    comment's highlight on its card — margin and sidebar alike — so you can tell
    which card belongs to which text. `--dc-highlight-border` is the comment's own
    color (see the .dc-color-* rules) or the default highlight color. */
+/* The line / dot color: the comment's color, lightened toward the page on a
+   light theme so it reads as a soft accent rather than a dark rule. On a dark
+   theme the color is used at full strength — mixing toward the dark page (or
+   letting it show through) would make it dimmer, not lighter. Defined on the
+   card itself, where the comment's own --dc-highlight-border is set. */
+.doc-comment-card {
+	--dc-indicator-color: color-mix(in srgb, var(--dc-highlight-border) 55%, var(--background-primary));
+}
+body.theme-dark .doc-comment-card {
+	--dc-indicator-color: var(--dc-highlight-border);
+}
 body.dc-indicator-dot .doc-comment-card::before {
 	content: "";
 	position: absolute;
 	pointer-events: none;
-	background-color: color-mix(in srgb, var(--dc-highlight-border) 80%, transparent);
+	background-color: var(--dc-indicator-color);
 }
 /* Line: the card's own left edge (its border) in the comment's color, not a
    separate bar inside the card. Thickness is a setting (--dc-indicator-width);
    the padding gives the extra width back so the text doesn't shift. */
 body.dc-indicator-line .doc-comment-card:not(.is-draft) {
-	border-left: var(--dc-indicator-width, 3px) solid color-mix(in srgb, var(--dc-highlight-border) 80%, transparent);
+	border-left: var(--dc-indicator-width, 3px) solid var(--dc-indicator-color);
 	padding-left: max(4px, calc(13px - var(--dc-indicator-width, 3px)));
 }
 body.dc-indicator-line .doc-comment-card.is-resolved:not(.is-draft) {
