@@ -48,7 +48,7 @@ Select text while you write or edit a comment, and a small toolbar appears above
 
 Choose how commented text is marked in your notes.
 
-- **Color scheme**: **Notion** (soft, solid fills) or **Apple** (bright Apple-style colors with translucent fills). Both have separate light and dark palettes and also set the text colors in the comment toolbar.
+- **Color scheme**: **Notion** (soft, solid fills), **Apple** (bright Apple-style colors with translucent fills), **Flexoki** (muted, ink-like colors), **Catppuccin** (pastel colors), or **Highlighter** (bright, solid marker colors). Each has separate light and dark palettes and also sets the text colors in the comment toolbar.
 - **Highlight color**: your theme's highlight color, or one of the scheme's 9 colors (yellow, green, blue, purple, pink, red, orange, brown, gray).
 - **Highlight intensity**: 0% (the default) is Notion's exact color. Raise it to make every highlight bolder.
 - **Custom colors**: pick your own hex value for each color, separately for light and dark themes. Each picker shows the default until you change it; ↺ resets it.
@@ -56,7 +56,7 @@ Choose how commented text is marked in your notes.
 ![Highlight color settings](docs/screenshots/highlight-settings.png)
 
 <details>
-<summary>Color codes for both schemes</summary>
+<summary>Color codes for every scheme</summary>
 
 **Text** colors the underline, hover tint, and colored comment text. **Highlight** is the fill behind commented text (at 0% intensity). Apple's highlights are translucent: the last two digits are opacity (`26` = 15%, `33` = 20%). For text + background, use a color's text value on its own highlight, for example `#EC1313` on `#EC131326`. "What you see" is that translucent highlight over a white (light) or dark page.
 
@@ -88,6 +88,51 @@ Choose how commented text is marked in your notes.
 | Pink | `#EB445A` | `#EB4B63` | `#EB445A26` | `#EB4B6326` | `#FCE3E6` | `#3D2528` |
 | Gray | `#8A8A93` | `#9898A0` | `#8A8A9326` | `#9898A026` | `#EEEEEF` | `#303031` |
 | Brown | `#A88457` | `#B89A75` | `#A8845726` | `#B89A7526` | `#F2EDE6` | `#35302B` |
+| Default | theme text | theme text | theme highlight | theme highlight | theme highlight | theme highlight |
+
+##### Flexoki
+
+| Color | Text: light | Text: dark | Highlight: light | Highlight: dark | Light: what you see | Dark: what you see |
+|---|---|---|---|---|---|---|
+| Red | `#AF3029` | `#D14D41` | `#AF302926` | `#D14D4126` | `#F3E0DF` | `#392523` |
+| Orange | `#BC5215` | `#DA702C` | `#BC521526` | `#DA702C26` | `#F5E5DC` | `#3A2A20` |
+| Yellow | `#AD8301` | `#D0A215` | `#AD830133` | `#D0A21526` | `#EFE6CC` | `#39321D` |
+| Green | `#66800B` | `#879A39` | `#66800B26` | `#879A3926` | `#E8ECDB` | `#2E3022` |
+| Blue | `#205EA6` | `#4385BE` | `#205EA626` | `#4385BE26` | `#DEE7F2` | `#242D36` |
+| Purple | `#5E409D` | `#8B7EC8` | `#5E409D26` | `#8B7EC826` | `#E7E3F0` | `#2E2C37` |
+| Pink | `#A02F6F` | `#CE5D97` | `#A02F6F26` | `#CE5D9726` | `#F1E0EA` | `#382730` |
+| Gray | `#6F6E69` | `#878580` | `#6F6E6926` | `#87858026` | `#EAE9E9` | `#2E2D2D` |
+| Brown | `#8B6A4F` | `#A88B6E` | `#8B6A4F26` | `#A88B6E26` | `#EEE9E5` | `#332E2A` |
+| Default | theme text | theme text | theme highlight | theme highlight | theme highlight | theme highlight |
+
+##### Catppuccin
+
+| Color | Text: light | Text: dark | Highlight: light | Highlight: dark | Light: what you see | Dark: what you see |
+|---|---|---|---|---|---|---|
+| Red | `#D20F39` | `#F38BA8` | `#D20F3926` | `#F38BA826` | `#F8DBE1` | `#3E2E33` |
+| Orange | `#FE640B` | `#FAB387` | `#FE640B26` | `#FAB38726` | `#FFE8DB` | `#3F342E` |
+| Yellow | `#DF8E1D` | `#F9E2AF` | `#DF8E1D33` | `#F9E2AF26` | `#F9E8D2` | `#3F3B34` |
+| Green | `#40A02B` | `#A6E3A1` | `#40A02B26` | `#A6E3A126` | `#E3F1DF` | `#323B32` |
+| Blue | `#1E66F5` | `#89B4FA` | `#1E66F526` | `#89B4FA26` | `#DDE8FE` | `#2E343F` |
+| Purple | `#8839EF` | `#CBA6F7` | `#8839EF26` | `#CBA6F726` | `#EDE1FD` | `#38323E` |
+| Pink | `#EA76CB` | `#F5C2E7` | `#EA76CB26` | `#F5C2E726` | `#FCEBF7` | `#3E363C` |
+| Gray | `#7C7F93` | `#9399B2` | `#7C7F9326` | `#9399B226` | `#EBECEF` | `#2F3034` |
+| Brown | `#DC8A78` | `#F2CDCD` | `#DC8A7826` | `#F2CDCD26` | `#FAEEEB` | `#3E3838` |
+| Default | theme text | theme text | theme highlight | theme highlight | theme highlight | theme highlight |
+
+##### Highlighter
+
+| Color | Text: light | Text: dark | Highlight: light | Highlight: dark | Light: what you see | Dark: what you see |
+|---|---|---|---|---|---|---|
+| Red | `#C62828` | `#FF9E97` | `#FFC4C0` | `#6B2A27` | `#FFC4C0` | `#6B2A27` |
+| Orange | `#C25E00` | `#FFB36B` | `#FFD59E` | `#6B4214` | `#FFD59E` | `#6B4214` |
+| Yellow | `#8D7300` | `#FFF176` | `#FFF59D` | `#5E5413` | `#FFF59D` | `#5E5413` |
+| Green | `#2E7D32` | `#9CF0B8` | `#C6F6D5` | `#1F5A36` | `#C6F6D5` | `#1F5A36` |
+| Blue | `#0D63B5` | `#8FD3FF` | `#B3E5FC` | `#1C4E6E` | `#B3E5FC` | `#1C4E6E` |
+| Purple | `#7B1FA2` | `#DDA8F0` | `#E6C3F0` | `#4E2A60` | `#E6C3F0` | `#4E2A60` |
+| Pink | `#C2185B` | `#FF9EC4` | `#FFC1DA` | `#6A2645` | `#FFC1DA` | `#6A2645` |
+| Gray | `#5F6368` | `#BDBDBD` | `#E3E3E3` | `#4A4A4A` | `#E3E3E3` | `#4A4A4A` |
+| Brown | `#795548` | `#D7B899` | `#E9D6BE` | `#5A4636` | `#E9D6BE` | `#5A4636` |
 | Default | theme text | theme text | theme highlight | theme highlight | theme highlight | theme highlight |
 
 </details>
@@ -380,7 +425,7 @@ The plugin uses `me` when the Author setting is empty. Your profile photo and **
 | Card color indicator | How a card shows its highlight color: line, colored card, dot, or nothing | Line |
 | Show comments in PDF export | Print comments in a margin column when exporting to PDF | On |
 | Annotation style | Highlight, Underline, or Highlight + underline | Highlight |
-| Color scheme | Palette for the 9 colors: Notion or Apple | Notion |
+| Color scheme | Palette for the 9 colors: Notion, Apple, Flexoki, Catppuccin, or Highlighter | Notion |
 | Highlight color | Theme default or one of the scheme's 9 colors | Theme default |
 | Highlight intensity | How bold the highlight color is (0% = the scheme's exact color) | 0% |
 | Custom highlight colors | Your own hex for each color, per light/dark theme | The scheme's palette |

@@ -66,7 +66,7 @@ body.is-tablet .doc-comment-card .dc-act {
 	height: 22px;
 }
 
-/* ── Highlight color palettes (9 colors; Notion by default, or Apple) ─────
+/* ── Highlight color palettes (9 colors; Notion by default, or another scheme) ─────
    Pick one in settings; --dc-highlight-* above just points at whichever id is
    chosen, so switching the setting swaps these without touching the handful
    of rules that actually paint the highlight. */
@@ -160,6 +160,129 @@ body.dc-scheme-apple.theme-dark {
 	--dc-hl-pink-border: #EB4B63;
 	--dc-hl-red-pale: #F2363626;
 	--dc-hl-red-border: #F23636;
+}
+/* Flexoki, Catppuccin and Highlighter color schemes: same roles and the same
+   light/dark pattern as Apple above. Flexoki and Catppuccin fills are
+   translucent like Apple's; Highlighter's are solid, marker-like fills. */
+body.dc-scheme-flexoki {
+	--dc-hl-gray-pale: #6F6E6926;
+	--dc-hl-gray-border: #6F6E69;
+	--dc-hl-brown-pale: #8B6A4F26;
+	--dc-hl-brown-border: #8B6A4F;
+	--dc-hl-orange-pale: #BC521526;
+	--dc-hl-orange-border: #BC5215;
+	--dc-hl-yellow-pale: #AD830133;
+	--dc-hl-yellow-border: #AD8301;
+	--dc-hl-green-pale: #66800B26;
+	--dc-hl-green-border: #66800B;
+	--dc-hl-blue-pale: #205EA626;
+	--dc-hl-blue-border: #205EA6;
+	--dc-hl-purple-pale: #5E409D26;
+	--dc-hl-purple-border: #5E409D;
+	--dc-hl-pink-pale: #A02F6F26;
+	--dc-hl-pink-border: #A02F6F;
+	--dc-hl-red-pale: #AF302926;
+	--dc-hl-red-border: #AF3029;
+}
+body.dc-scheme-flexoki.theme-dark {
+	--dc-hl-gray-pale: #87858026;
+	--dc-hl-gray-border: #878580;
+	--dc-hl-brown-pale: #A88B6E26;
+	--dc-hl-brown-border: #A88B6E;
+	--dc-hl-orange-pale: #DA702C26;
+	--dc-hl-orange-border: #DA702C;
+	--dc-hl-yellow-pale: #D0A21526;
+	--dc-hl-yellow-border: #D0A215;
+	--dc-hl-green-pale: #879A3926;
+	--dc-hl-green-border: #879A39;
+	--dc-hl-blue-pale: #4385BE26;
+	--dc-hl-blue-border: #4385BE;
+	--dc-hl-purple-pale: #8B7EC826;
+	--dc-hl-purple-border: #8B7EC8;
+	--dc-hl-pink-pale: #CE5D9726;
+	--dc-hl-pink-border: #CE5D97;
+	--dc-hl-red-pale: #D14D4126;
+	--dc-hl-red-border: #D14D41;
+}
+body.dc-scheme-catppuccin {
+	--dc-hl-gray-pale: #7C7F9326;
+	--dc-hl-gray-border: #7C7F93;
+	--dc-hl-brown-pale: #DC8A7826;
+	--dc-hl-brown-border: #DC8A78;
+	--dc-hl-orange-pale: #FE640B26;
+	--dc-hl-orange-border: #FE640B;
+	--dc-hl-yellow-pale: #DF8E1D33;
+	--dc-hl-yellow-border: #DF8E1D;
+	--dc-hl-green-pale: #40A02B26;
+	--dc-hl-green-border: #40A02B;
+	--dc-hl-blue-pale: #1E66F526;
+	--dc-hl-blue-border: #1E66F5;
+	--dc-hl-purple-pale: #8839EF26;
+	--dc-hl-purple-border: #8839EF;
+	--dc-hl-pink-pale: #EA76CB26;
+	--dc-hl-pink-border: #EA76CB;
+	--dc-hl-red-pale: #D20F3926;
+	--dc-hl-red-border: #D20F39;
+}
+body.dc-scheme-catppuccin.theme-dark {
+	--dc-hl-gray-pale: #9399B226;
+	--dc-hl-gray-border: #9399B2;
+	--dc-hl-brown-pale: #F2CDCD26;
+	--dc-hl-brown-border: #F2CDCD;
+	--dc-hl-orange-pale: #FAB38726;
+	--dc-hl-orange-border: #FAB387;
+	--dc-hl-yellow-pale: #F9E2AF26;
+	--dc-hl-yellow-border: #F9E2AF;
+	--dc-hl-green-pale: #A6E3A126;
+	--dc-hl-green-border: #A6E3A1;
+	--dc-hl-blue-pale: #89B4FA26;
+	--dc-hl-blue-border: #89B4FA;
+	--dc-hl-purple-pale: #CBA6F726;
+	--dc-hl-purple-border: #CBA6F7;
+	--dc-hl-pink-pale: #F5C2E726;
+	--dc-hl-pink-border: #F5C2E7;
+	--dc-hl-red-pale: #F38BA826;
+	--dc-hl-red-border: #F38BA8;
+}
+body.dc-scheme-highlighter {
+	--dc-hl-gray-pale: #E3E3E3;
+	--dc-hl-gray-border: #5F6368;
+	--dc-hl-brown-pale: #E9D6BE;
+	--dc-hl-brown-border: #795548;
+	--dc-hl-orange-pale: #FFD59E;
+	--dc-hl-orange-border: #C25E00;
+	--dc-hl-yellow-pale: #FFF59D;
+	--dc-hl-yellow-border: #8D7300;
+	--dc-hl-green-pale: #C6F6D5;
+	--dc-hl-green-border: #2E7D32;
+	--dc-hl-blue-pale: #B3E5FC;
+	--dc-hl-blue-border: #0D63B5;
+	--dc-hl-purple-pale: #E6C3F0;
+	--dc-hl-purple-border: #7B1FA2;
+	--dc-hl-pink-pale: #FFC1DA;
+	--dc-hl-pink-border: #C2185B;
+	--dc-hl-red-pale: #FFC4C0;
+	--dc-hl-red-border: #C62828;
+}
+body.dc-scheme-highlighter.theme-dark {
+	--dc-hl-gray-pale: #4A4A4A;
+	--dc-hl-gray-border: #BDBDBD;
+	--dc-hl-brown-pale: #5A4636;
+	--dc-hl-brown-border: #D7B899;
+	--dc-hl-orange-pale: #6B4214;
+	--dc-hl-orange-border: #FFB36B;
+	--dc-hl-yellow-pale: #5E5413;
+	--dc-hl-yellow-border: #FFF176;
+	--dc-hl-green-pale: #1F5A36;
+	--dc-hl-green-border: #9CF0B8;
+	--dc-hl-blue-pale: #1C4E6E;
+	--dc-hl-blue-border: #8FD3FF;
+	--dc-hl-purple-pale: #4E2A60;
+	--dc-hl-purple-border: #DDA8F0;
+	--dc-hl-pink-pale: #6A2645;
+	--dc-hl-pink-border: #FF9EC4;
+	--dc-hl-red-pale: #6B2A27;
+	--dc-hl-red-border: #FF9E97;
 }
 /* What each .dc-color-<id> / swatch actually paints: the pale fill mixed with
    this color's own tone by --dc-highlight-intensity (settings slider, default

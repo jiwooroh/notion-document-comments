@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
-import { defaultHighlightHex } from "../src/ui/highlight-colors";
+import { CUSTOMIZABLE_HIGHLIGHT_COLORS, defaultHighlightHex } from "../src/ui/highlight-colors";
 
 describe("default highlight colors", () => {
 	test("each theme has its own Notion fill at 0% intensity", () => {
@@ -16,5 +18,49 @@ describe("default highlight colors", () => {
 		expect(defaultHighlightHex("red", "light", 0, "apple")).toBe("#fcdcdc");
 		expect(defaultHighlightHex("yellow", "dark", 0, "apple")).toBe("#3e3822");
 		expect(defaultHighlightHex("blue", "light", 100, "apple")).toBe("#3b86f7");
+	});
+});
+
+describe("color scheme palettes", () => {
+	// The settings pickers read PALETTES in highlight-colors.ts; the editor paints
+	// from the --dc-hl-* variables in styles.css. Each scheme block in the
+	// stylesheet must hold the same colors as the table in code.
+	const css = readFileSync(fileURLToPath(new URL("../styles.css", import.meta.url)), "utf8");
+	const block = (selector: string): Record<string, string> => {
+		const start = css.indexOf(`${selector} {`);
+		const body = css.slice(start, css.indexOf("}", start));
+		return Object.fromEntries(
+			Array.from(body.matchAll(/--dc-hl-([a-z]+-(?:pale|border)):\s*(#[0-9A-Fa-f]+);/g), (m) => [m[1], m[2]]),
+		);
+	};
+
+	test.each(["flexoki", "catppuccin", "highlighter"])(
+		"%s has a light and a dark block for all 9 colors",
+		(scheme) => {
+			for (const selector of [`body.dc-scheme-${scheme}`, `body.dc-scheme-${scheme}.theme-dark`]) {
+				expect(Object.keys(block(selector))).toHaveLength(18);
+			}
+		},
+	);
+
+	test.each(["flexoki", "catppuccin", "highlighter"])("%s pickers match its stylesheet colors", (scheme) => {
+		for (const [selector, theme] of [
+			[`body.dc-scheme-${scheme}`, "light"],
+			[`body.dc-scheme-${scheme}.theme-dark`, "dark"],
+		] as const) {
+			const vars = block(selector);
+			for (const c of CUSTOMIZABLE_HIGHLIGHT_COLORS) {
+				// At 100% intensity the picker shows the text tone itself.
+				expect(defaultHighlightHex(c.id, theme, 100, scheme).toUpperCase()).toBe(
+					vars[`${c.id}-border`]?.toUpperCase(),
+				);
+			}
+		}
+	});
+
+	test("Highlighter's solid fills show as-is; Flexoki's translucent ones over the page", () => {
+		expect(defaultHighlightHex("yellow", "light", 0, "highlighter")).toBe("#fff59d");
+		expect(defaultHighlightHex("blue", "light", 0, "flexoki")).toBe("#dee7f2");
+		expect(defaultHighlightHex("red", "dark", 0, "catppuccin")).toBe("#3e2e33");
 	});
 });
