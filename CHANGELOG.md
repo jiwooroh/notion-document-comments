@@ -5,6 +5,7 @@ matching the pushed tag as that GitHub release's notes, so add an entry here bef
 
 ## Unreleased
 
+- **PDF export:** a comment near the bottom of a page is no longer cut in half across the page break. Crowded comments are no longer pulled up toward their text (that was what let a comment straddle the break); they stack below one another instead.
 - **Suggestions on/off:** a new **Suggestions** setting turns the suggestion features off. While it's off, Suggesting mode is unavailable (typing always edits directly), and its status bar item, ribbon button, and commands are hidden. Suggestions already in your notes still show and can be accepted or rejected from their cards.
 - Fixed **Editing mode** in settings not saving the mode you picked (the status bar, ribbon button, and command worked).
 - Typing in notes with many comments or suggestions does a little less work per keystroke.

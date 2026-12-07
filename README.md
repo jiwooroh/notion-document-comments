@@ -127,7 +127,7 @@ Focus borders, the comment you're writing, and selected items use a neutral gray
 
 ### Comments in PDF export
 
-When you export a note to PDF, each commented passage is highlighted, and its comment (with replies) is printed beside it in a right-hand margin column, in the same color and kept on one page. Comments on nearby lines are spread around their text without overlapping. Turn it off with **Show comments in PDF export** in settings, or run **Toggle comments in PDF export** from the command palette. Resolved comments are included only when **Show resolved comments** is on.
+When you export a note to PDF, each commented passage is highlighted, and its comment (with replies) is printed beside it in a right-hand margin column, in the same color and kept on one page. Comments on nearby lines stack one below the other without overlapping. Turn it off with **Show comments in PDF export** in settings, or run **Toggle comments in PDF export** from the command palette. Resolved comments are included only when **Show resolved comments** is on.
 
 ### Narrow window layout
 

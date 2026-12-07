@@ -3,7 +3,6 @@ import { ParsedComment, TextRange } from "../format/types";
 import { anchorRange, anchorStyle, parseComments } from "../format/parse";
 import { isCodeComment, resolveCodeAnchor } from "../format/code-anchor";
 import { wrapAnchor, wrapFirstMatch } from "./highlight";
-import { nudgeMarginNotes } from "./print-stack";
 
 export type PrintNotesDeps = {
 	app: App;
@@ -95,13 +94,10 @@ export const printNotesPostProcessor = async (
 	// Notes stay floats in the text flow (inserted right before each highlight),
 	// so they move with their text across page breaks. Absolute positions
 	// measured before pagination drifted from the text on later pages.
+	// Crowded notes are not pulled up toward their highlights: a note moved up
+	// with a negative margin can land on a page break, and Chromium then slices
+	// it across two pages despite break-inside: avoid.
 	await Promise.all(renders);
-	// Chromium switches to print media at the real page width right before
-	// printing; that's when crowded notes can be measured and nudged up.
-	const win = el.ownerDocument.defaultView;
-	win?.matchMedia("print").addEventListener("change", (e) => {
-		if (e.matches) nudgeMarginNotes(el);
-	});
 };
 
 /**
