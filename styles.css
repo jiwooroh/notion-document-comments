@@ -122,44 +122,44 @@ body.theme-dark {
    source order, so it beats the Notion dark palette at equal specificity; its
    own dark block adds .theme-dark and wins on specificity. */
 body.dc-scheme-apple {
-	--dc-hl-gray-pale: #98989826;
-	--dc-hl-gray-border: #989898;
+	--dc-hl-gray-pale: #8A8A9326;
+	--dc-hl-gray-border: #8A8A93;
 	--dc-hl-brown-pale: #A8845726;
 	--dc-hl-brown-border: #A88457;
-	--dc-hl-orange-pale: #E8883A26;
-	--dc-hl-orange-border: #E8883A;
-	--dc-hl-yellow-pale: #F6C94E33;
-	--dc-hl-yellow-border: #F6C94E;
-	--dc-hl-green-pale: #78B85626;
-	--dc-hl-green-border: #78B856;
-	--dc-hl-blue-pale: #3478F626;
-	--dc-hl-blue-border: #3478F6;
-	--dc-hl-purple-pale: #8A429226;
-	--dc-hl-purple-border: #8A4292;
-	--dc-hl-pink-pale: #E45C9C26;
-	--dc-hl-pink-border: #E45C9C;
-	--dc-hl-red-pale: #CE474526;
-	--dc-hl-red-border: #CE4745;
+	--dc-hl-orange-pale: #F0934326;
+	--dc-hl-orange-border: #F09343;
+	--dc-hl-yellow-pale: #F5BA0A33;
+	--dc-hl-yellow-border: #F5BA0A;
+	--dc-hl-green-pale: #5AC5B326;
+	--dc-hl-green-border: #5AC5B3;
+	--dc-hl-blue-pale: #3B86F726;
+	--dc-hl-blue-border: #3B86F7;
+	--dc-hl-purple-pale: #BB3ED926;
+	--dc-hl-purple-border: #BB3ED9;
+	--dc-hl-pink-pale: #EB445A26;
+	--dc-hl-pink-border: #EB445A;
+	--dc-hl-red-pale: #EC131326;
+	--dc-hl-red-border: #EC1313;
 }
 body.dc-scheme-apple.theme-dark {
-	--dc-hl-gray-pale: #ADADAD26;
-	--dc-hl-gray-border: #ADADAD;
+	--dc-hl-gray-pale: #9898A026;
+	--dc-hl-gray-border: #9898A0;
 	--dc-hl-brown-pale: #B89A7526;
 	--dc-hl-brown-border: #B89A75;
-	--dc-hl-orange-pale: #EDA06126;
-	--dc-hl-orange-border: #EDA061;
-	--dc-hl-yellow-pale: #F8D47126;
-	--dc-hl-yellow-border: #F8D471;
-	--dc-hl-green-pale: #93C67826;
-	--dc-hl-green-border: #93C678;
-	--dc-hl-blue-pale: #5D93F826;
-	--dc-hl-blue-border: #5D93F8;
-	--dc-hl-purple-pale: #A168A826;
-	--dc-hl-purple-border: #A168A8;
-	--dc-hl-pink-pale: #E97DB026;
-	--dc-hl-pink-border: #E97DB0;
-	--dc-hl-red-pale: #D86C6A26;
-	--dc-hl-red-border: #D86C6A;
+	--dc-hl-orange-pale: #F0974826;
+	--dc-hl-orange-border: #F09748;
+	--dc-hl-yellow-pale: #F7CB3B26;
+	--dc-hl-yellow-border: #F7CB3B;
+	--dc-hl-green-pale: #63D7C326;
+	--dc-hl-green-border: #63D7C3;
+	--dc-hl-blue-pale: #3F8FF726;
+	--dc-hl-blue-border: #3F8FF7;
+	--dc-hl-purple-pale: #CA43EA26;
+	--dc-hl-purple-border: #CA43EA;
+	--dc-hl-pink-pale: #EB4B6326;
+	--dc-hl-pink-border: #EB4B63;
+	--dc-hl-red-pale: #F2363626;
+	--dc-hl-red-border: #F23636;
 }
 /* Flexoki, Catppuccin and Highlighter color schemes: same roles and the same
    light/dark pattern as Apple above. Flexoki and Catppuccin fills are

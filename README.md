@@ -79,14 +79,14 @@ Choose how commented text is marked in your notes.
 
 | Color | Text: light | Text: dark | Highlight: light | Highlight: dark | Light: what you see | Dark: what you see |
 |---|---|---|---|---|---|---|
-| Red | `#CE4745` | `#D86C6A` | `#CE474526` | `#D86C6A26` | `#F8E4E3` | `#3A2A29` |
-| Orange | `#E8883A` | `#EDA061` | `#E8883A26` | `#EDA06126` | `#FCEDE2` | `#3D3128` |
-| Yellow | `#F6C94E` | `#F8D471` | `#F6C94E33` | `#F8D47126` | `#FDF4DC` | `#3E392A` |
-| Green | `#78B856` | `#93C678` | `#78B85626` | `#93C67826` | `#EBF4E6` | `#2F372B` |
-| Blue | `#3478F6` | `#5D93F8` | `#3478F626` | `#5D93F826` | `#E1EBFE` | `#272F3E` |
-| Purple | `#8A4292` | `#A168A8` | `#8A429226` | `#A168A826` | `#EEE3EF` | `#322933` |
-| Pink | `#E45C9C` | `#E97DB0` | `#E45C9C26` | `#E97DB026` | `#FBE7F0` | `#3C2C34` |
-| Gray | `#989898` | `#ADADAD` | `#98989826` | `#ADADAD26` | `#F0F0F0` | `#333333` |
+| Red | `#EC1313` | `#F23636` | `#EC131326` | `#F2363626` | `#FCDCDC` | `#3E2222` |
+| Orange | `#F09343` | `#F09748` | `#F0934326` | `#F0974826` | `#FDEFE3` | `#3D3024` |
+| Yellow | `#F5BA0A` | `#F7CB3B` | `#F5BA0A33` | `#F7CB3B26` | `#FDF1CE` | `#3E3822` |
+| Green | `#5AC5B3` | `#63D7C3` | `#5AC5B326` | `#63D7C326` | `#E6F6F4` | `#283A37` |
+| Blue | `#3B86F7` | `#3F8FF7` | `#3B86F726` | `#3F8FF726` | `#E2EDFE` | `#232F3E` |
+| Purple | `#BB3ED9` | `#CA43EA` | `#BB3ED926` | `#CA43EA26` | `#F5E2F9` | `#38243C` |
+| Pink | `#EB445A` | `#EB4B63` | `#EB445A26` | `#EB4B6326` | `#FCE3E6` | `#3D2528` |
+| Gray | `#8A8A93` | `#9898A0` | `#8A8A9326` | `#9898A026` | `#EEEEEF` | `#303031` |
 | Brown | `#A88457` | `#B89A75` | `#A8845726` | `#B89A7526` | `#F2EDE6` | `#35302B` |
 | Default | theme text | theme text | theme highlight | theme highlight | theme highlight | theme highlight |
 
