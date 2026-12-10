@@ -1942,6 +1942,25 @@ body.dc-indicator-tint .doc-comment-card.is-resolved {
 	break-inside: avoid;
 }
 
+/* Print time: each note placed on its highlight's page (placeNotesOnPages in
+   print-notes.ts), out of the text flow so the text keeps its layout. */
+.markdown-preview-view.dc-print-has-notes.dc-print-placed {
+	position: relative;
+}
+.dc-print-has-notes.dc-print-placed .dc-print-note--margin {
+	position: absolute;
+	top: var(--dc-note-top, 0px);
+	right: 0;
+	float: none;
+	clear: none;
+	margin: 0;
+}
+/* Two forced page breaks, measured once to learn the page height. */
+.dc-print-page-probe {
+	break-before: page;
+	height: 0;
+}
+
 /* Fallback list for threads whose text couldn't be located in the export. */
 .dc-print-notes {
 	display: block;
