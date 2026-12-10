@@ -91,88 +91,13 @@ export const printNotesPostProcessor = async (
 	}
 	// Reserve the margin column only when something floats into it.
 	if (el.querySelector(".dc-print-note--margin")) el.classList.add("dc-print-has-notes");
-	keepNotesWithTheirText(el);
 	// Notes stay floats in the text flow (inserted right before each highlight),
 	// so they move with their text across page breaks. Absolute positions
 	// measured before pagination drifted from the text on later pages.
+	// Crowded notes are not pulled up toward their highlights: a note moved up
+	// with a negative margin can land on a page break, and Chromium then slices
+	// it across two pages despite break-inside: avoid.
 	await Promise.all(renders);
-	// Chromium switches to print media at the real page width right before
-	// printing; that's when notes can be measured and lifted.
-	const win = el.ownerDocument.defaultView;
-	win?.matchMedia("print").addEventListener("change", (e) => {
-		if (e.matches) liftNotesWithinBlocks(el);
-	});
-};
-
-/** A block taller than this (px) may itself break across pages, so its notes
- *  aren't lifted: a lifted note there could land on the break and be sliced. */
-const MAX_LIFT_BLOCK_HEIGHT = 600;
-
-/**
- * Where a block's notes run past the bottom of its text, pull them up toward
- * the top of the block, using the room above its first note. Only the first
- * note moves (a negative top margin); the rest stack below it as floats, so
- * they still can't overlap. A note never moves above its own block: the block
- * stays on one page (dc-print-keep), so a lifted note can't straddle a page
- * break. Exported for tests.
- */
-export const liftNotesWithinBlocks = (root: HTMLElement): void => {
-	for (const block of Array.from(root.querySelectorAll<HTMLElement>(".dc-print-keep"))) {
-		const notes = Array.from(block.querySelectorAll<HTMLElement>(".dc-print-note--margin"));
-		const first = notes[0];
-		const last = notes[notes.length - 1];
-		if (!first || !last) continue;
-		for (const note of notes) note.setCssProps({ "--dc-note-shift": "0px" });
-		const box = block.getBoundingClientRect();
-		if (box.height > MAX_LIFT_BLOCK_HEIGHT) continue;
-		const room = first.getBoundingClientRect().top - box.top;
-		const notesBottom = last.getBoundingClientRect().bottom;
-		// The text's own bottom: the block's height without its notes.
-		block.addClass("dc-print-measure");
-		const textBottom = block.getBoundingClientRect().bottom;
-		block.removeClass("dc-print-measure");
-		const lift = Math.min(room, notesBottom - textBottom);
-		if (lift > 0.5) first.setCssProps({ "--dc-note-shift": `${-lift}px` });
-	}
-};
-
-/**
- * Keep each margin note on the same page as the text it annotates. A note
- * floats beside its block but can stack below that block's other notes and
- * reach past its bottom; at a page break, the part that didn't fit went to
- * the next page on its own, away from its text. Marking each block that holds
- * notes `dc-print-keep` makes it contain its notes (its height includes them)
- * and avoid breaking inside, so the block and its notes move to the next page
- * together. The block is the note's ancestor right under the note's content
- * container. Exported for tests.
- */
-export const keepNotesWithTheirText = (root: HTMLElement): void => {
-	const isContainer = (node: HTMLElement): boolean =>
-		node === root || node.matches(".markdown-preview-sizer, .markdown-preview-section");
-	for (const note of Array.from(root.querySelectorAll<HTMLElement>(".dc-print-note--margin"))) {
-		let block: HTMLElement = note;
-		while (block.parentElement && !isContainer(block.parentElement)) block = block.parentElement;
-		// A note placed directly in the container (before a top-level block)
-		// belongs with the block it precedes, so wrap the two together.
-		if (block === note) {
-			let target = note.nextElementSibling;
-			while (target?.classList.contains("dc-print-note--margin")) target = target.nextElementSibling;
-			const parent = note.parentElement;
-			if (!(target instanceof HTMLElement) || !parent) continue;
-			// createDiv appends; move the wrapper to where the note is.
-			const wrap = parent.createDiv({ cls: "dc-print-keep" });
-			parent.insertBefore(wrap, note);
-			let node: Element | null = note;
-			while (node) {
-				const next: Element | null = node.nextElementSibling;
-				wrap.appendChild(node);
-				if (node === target) break;
-				node = next;
-			}
-			continue;
-		}
-		block.classList.add("dc-print-keep");
-	}
 };
 
 /**
