@@ -124,9 +124,12 @@ export const placeNotesOnPages = (root: HTMLElement): void => {
 	if (notes.length === 0) return;
 
 	// Two forced page breaks after everything: the second starts one page below
-	// the first, and both sit on page boundaries.
-	const body = root.ownerDocument.body;
-	const probes = [body.createDiv({ cls: "dc-print-page-probe" }), body.createDiv({ cls: "dc-print-page-probe" })];
+	// the first, and both sit on page boundaries. They go inside the export's
+	// `.print` container: Obsidian's print stylesheet hides every other child
+	// of <body> (`body > :not(.print) { display: none }`), and a hidden probe
+	// measured 0, which silently turned this placement off.
+	const host = root.closest<HTMLElement>(".print") ?? root.parentElement ?? root;
+	const probes = [host.createDiv({ cls: "dc-print-page-probe" }), host.createDiv({ cls: "dc-print-page-probe" })];
 	const [boundary, next] = probes.map((p) => p.getBoundingClientRect().top) as [number, number];
 	for (const p of probes) p.remove();
 	const pageHeight = next - boundary;
@@ -166,6 +169,7 @@ export const placeNotesOnPages = (root: HTMLElement): void => {
 		byPage.set(page, list);
 	}
 	let carry: typeof items = [];
+	let lowest = rootTop;
 	const pages = Array.from(byPage.keys()).sort((a, b) => a - b);
 	for (let p = 0; p < pages.length || carry.length > 0; p++) {
 		const pageTop = pages[p] ?? (pages[pages.length - 1] ?? 0) + (p - pages.length + 1) * pageHeight;
@@ -208,9 +212,14 @@ export const placeNotesOnPages = (root: HTMLElement): void => {
 				return;
 			}
 			after = top + item.height + NOTE_GAP;
+			lowest = Math.max(lowest, top + item.height);
 			item.note.setCssProps({ "--dc-note-top": `${top - rootTop}px` });
 		});
 	}
+	// Notes are out of the flow, so the document ends with its text; one placed
+	// below that (carried past the last page of text) was cut off. Make room
+	// for it after the text — never inside it.
+	root.setCssProps({ "--dc-notes-bottom": `${lowest - rootTop}px` });
 };
 
 /**

@@ -1952,6 +1952,8 @@ body.dc-indicator-tint .doc-comment-card.is-resolved {
    print-notes.ts), out of the text flow so the text keeps its layout. */
 .markdown-preview-view.dc-print-has-notes.dc-print-placed {
 	position: relative;
+	/* Room for notes placed below the end of the text (--dc-notes-bottom). */
+	min-height: var(--dc-notes-bottom, 0px);
 }
 .dc-print-has-notes.dc-print-placed .dc-print-note--margin {
 	position: absolute;
