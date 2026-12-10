@@ -5,6 +5,7 @@ matching the pushed tag as that GitHub release's notes, so add an entry here bef
 
 ## Unreleased
 
+- **Smaller list indent in comments:** bulleted and numbered lists inside comment cards, the sidebar, and PDF-exported comments indent about half as much per level, so nested items don't run far to the right in the narrow comment column.
 - **Lighter card indicator:** the colored line or dot on each comment card is lighter on a light theme (a soft tint of the comment's color instead of a dark stripe) and full-strength, not dimmed, on a dark theme.
 - **Three new color schemes:** **Flexoki** (muted, ink-like colors), **Catppuccin** (pastel colors), and **Highlighter** (bright, solid marker colors), each with light and dark palettes. Pick one under **Color scheme** in settings; the README lists every color code.
 - **PDF export:** every comment prints on the same page as its text, whole. Right before printing, the plugin measures where pages break and places each comment beside its highlight; where comments would run off the bottom of the page, they're pulled up within that page instead of being cut in half or pushed onto the next page. The text itself isn't moved. Only a page with more comments than fit beside it sends the overflow, whole, to the next page.

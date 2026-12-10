@@ -1159,10 +1159,16 @@ body.dc-hide-author .dc-entry__author {
 .dc-entry__text p {
 	margin: 0 0 0.4em;
 }
-.dc-entry__text ul,
-.dc-entry__text ol {
+/* Lists indent less than in a note: a comment column is narrow, and Obsidian's
+   own list indent (--list-indent, about 2.25em per level) pushed nested items
+   far to the right. Setting the variable here also moves Obsidian's bullets. */
+.dc-entry__text {
+	--list-indent: 1em;
+}
+.doc-comment-card .dc-entry__text ul,
+.doc-comment-card .dc-entry__text ol {
 	margin: 0.2em 0;
-	padding-left: 1.4em;
+	padding-inline-start: var(--list-indent);
 }
 .dc-entry__text pre {
 	margin: 0.4em 0;
@@ -2009,10 +2015,15 @@ body.dc-indicator-tint .doc-comment-card.is-resolved {
 	margin: 0;
 }
 
-.dc-print-note__text ul,
-.dc-print-note__text ol {
+.dc-print-note__text {
+	--list-indent: 0.9em;
+}
+.dc-print-has-notes .dc-print-note__text ul,
+.dc-print-has-notes .dc-print-note__text ol,
+.dc-print-notes .dc-print-note__text ul,
+.dc-print-notes .dc-print-note__text ol {
 	margin: 0.15em 0;
-	padding-left: 1.1em;
+	padding-inline-start: var(--list-indent);
 }
 
 .dc-print-note.is-resolved {
