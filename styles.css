@@ -2015,19 +2015,20 @@ body.dc-indicator-tint .doc-comment-card.is-resolved {
 	margin: 0;
 }
 
-/* 1.6em puts a bullet about 9px in from where the comment's plain text
-   starts, with the usual gap before its text. Obsidian's own list rule
-   (padding by --list-indent, ~36px) won over a less specific selector, so
-   this one includes the export container, and sets the variable too. */
+/* Obsidian's rendered Markdown indents a list by a margin on each item (3ch
+   at the top level, --list-indent when nested) with no padding on the list
+   itself — so a padding here only added to it. Take over the item margin:
+   1.6em per level puts a bullet about 9px in from where the comment's plain
+   text starts, with the usual gap before its text. */
 .dc-print-note__text {
 	--list-indent: 1.6em;
 }
-.markdown-preview-view.dc-print-has-notes .dc-print-note__text ul,
-.markdown-preview-view.dc-print-has-notes .dc-print-note__text ol,
-.markdown-preview-view .dc-print-notes .dc-print-note__text ul,
-.markdown-preview-view .dc-print-notes .dc-print-note__text ol {
+.markdown-preview-view .dc-print-note__text :is(ul, ol) {
 	margin: 0.15em 0;
-	padding-inline-start: var(--list-indent);
+	padding-inline-start: 0;
+}
+.markdown-preview-view .dc-print-note__text :is(ul, ol) > li {
+	margin-inline-start: var(--list-indent);
 }
 
 .dc-print-note.is-resolved {
