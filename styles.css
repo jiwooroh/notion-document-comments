@@ -1924,7 +1924,9 @@ body.dc-indicator-tint .doc-comment-card.is-resolved {
 	float: right;
 	clear: right;
 	width: calc(var(--dc-print-margin) - 0.25in);
-	margin: 0 calc(-1 * var(--dc-print-margin)) 0.3em 0.25in;
+	/* --dc-note-shift: set at print time to lift a block's notes into the room
+	   above them, never past the block's top (liftNotesWithinBlocks). */
+	margin: var(--dc-note-shift, 0px) calc(-1 * var(--dc-print-margin)) 0.3em 0.25in;
 	padding-left: 0.6em;
 	/* Same fill as the comment's highlight (per-comment color via .dc-color-*). */
 	border-left: 4px solid var(--dc-highlight-bg);
@@ -1940,6 +1942,19 @@ body.dc-indicator-tint .doc-comment-card.is-resolved {
 	color: var(--text-muted);
 	/* Keep each note in one piece: never split across a page break. */
 	break-inside: avoid;
+}
+
+/* A block that holds margin notes contains them (flow-root) and stays in one
+   piece, so its notes are never pushed onto another page than their text
+   (see keepNotesWithTheirText in print-notes.ts). A block taller than a page
+   still breaks; there's no way to keep that on one page. */
+.dc-print-has-notes .dc-print-keep {
+	display: flow-root;
+	break-inside: avoid;
+}
+/* Measuring a block's text height without its notes (liftNotesWithinBlocks). */
+.dc-print-has-notes .dc-print-keep.dc-print-measure .dc-print-note--margin {
+	display: none;
 }
 
 /* Fallback list for threads whose text couldn't be located in the export. */
