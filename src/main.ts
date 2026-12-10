@@ -39,6 +39,7 @@ import { computeBodyLayoutFixes } from "./format/body-lines";
 import { applyCommentEdit } from "./editor/routing";
 import { resetNarrowCache } from "./util/narrow";
 import {
+	COLOR_SCHEME_CLASSES,
 	applyAnnotationStyle,
 	applyColorScheme,
 	applyCustomHighlightColors,
@@ -794,7 +795,7 @@ export default class DocCommentsPlugin extends Plugin {
 	onunload(): void {
 		this.readingManager?.destroy();
 		this.textToolbar?.destroy();
-		activeDocument.body.removeClass("dc-hide-author", "dc-scheme-apple", "dc-compact-cards", "dc-suggesting");
+		activeDocument.body.removeClass("dc-hide-author", ...COLOR_SCHEME_CLASSES, "dc-compact-cards", "dc-suggesting");
 		clearProfile();
 	}
 

@@ -3,7 +3,6 @@ import { ParsedComment, TextRange } from "../format/types";
 import { anchorRange, anchorStyle, parseComments } from "../format/parse";
 import { isCodeComment, resolveCodeAnchor } from "../format/code-anchor";
 import { wrapAnchor, wrapFirstMatch } from "./highlight";
-import { nudgeMarginNotes } from "./print-stack";
 
 export type PrintNotesDeps = {
 	app: App;
@@ -92,16 +91,135 @@ export const printNotesPostProcessor = async (
 	}
 	// Reserve the margin column only when something floats into it.
 	if (el.querySelector(".dc-print-note--margin")) el.classList.add("dc-print-has-notes");
-	// Notes stay floats in the text flow (inserted right before each highlight),
-	// so they move with their text across page breaks. Absolute positions
-	// measured before pagination drifted from the text on later pages.
+	// Notes start as floats in the text flow (inserted right before each
+	// highlight). Right before printing they're placed page by page.
 	await Promise.all(renders);
-	// Chromium switches to print media at the real page width right before
-	// printing; that's when crowded notes can be measured and nudged up.
+	// Chromium lays the document out in pages when it switches to print media,
+	// right before printing; that's when page breaks can be measured.
 	const win = el.ownerDocument.defaultView;
 	win?.matchMedia("print").addEventListener("change", (e) => {
-		if (e.matches) nudgeMarginNotes(el);
+		if (e.matches) placeNotesOnPages(el);
 	});
+};
+
+/** Vertical space between stacked notes, px. */
+const NOTE_GAP = 6;
+
+/**
+ * Put every margin note on the same page as its highlight, without moving
+ * the text. As floats, a crowded run of notes stacked down past the bottom of
+ * the page and the overflow went to the next page, away from its text (and
+ * pulling a float up with a negative margin could slice it across a break).
+ *
+ * In print layout, Chromium already paginates and reports positions in one
+ * continuous column, pages stacked with no gaps — so the page height is the
+ * distance between two forced page breaks. Each note is then positioned
+ * absolutely (out of the text flow, which therefore doesn't change): level
+ * with its highlight, pushed below the note before it, and, where that would
+ * run off the bottom of the page, pulled up within the page. If the print
+ * layout isn't paginated, the floats are left as they are. Exported for tests.
+ */
+export const placeNotesOnPages = (root: HTMLElement): void => {
+	const notes = Array.from(root.querySelectorAll<HTMLElement>(".dc-print-note--margin"));
+	if (notes.length === 0) return;
+
+	// Two forced page breaks after everything: the second starts one page below
+	// the first, and both sit on page boundaries. They go inside the export's
+	// `.print` container: Obsidian's print stylesheet hides every other child
+	// of <body> (`body > :not(.print) { display: none }`), and a hidden probe
+	// measured 0, which silently turned this placement off.
+	const host = root.closest<HTMLElement>(".print") ?? root.parentElement ?? root;
+	const probes = [host.createDiv({ cls: "dc-print-page-probe" }), host.createDiv({ cls: "dc-print-page-probe" })];
+	const [boundary, next] = probes.map((p) => p.getBoundingClientRect().top) as [number, number];
+	for (const p of probes) p.remove();
+	const pageHeight = next - boundary;
+	if (!(pageHeight > 100)) return;
+	const pageTopOf = (y: number): number => boundary - Math.ceil((boundary - y) / pageHeight - 1e-6) * pageHeight;
+
+	// Where each note belongs: its highlight's first line (or, for a note
+	// placed before a block, that block).
+	const anchors = notes.map((note) => {
+		const id = note.dataset.cid ?? "";
+		const span = root.querySelector<HTMLElement>(`.doc-comment-span[data-cid="${CSS.escape(id)}"]`);
+		let block = note.nextElementSibling;
+		while (block?.classList.contains("dc-print-note--margin")) block = block.nextElementSibling;
+		const target = span ?? block;
+		return target
+			? (target.getClientRects()[0] ?? target.getBoundingClientRect()).top
+			: note.getBoundingClientRect().top;
+	});
+
+	// Out of the flow: the notes no longer affect anything, so the text stays put.
+	root.addClass("dc-print-placed");
+	for (const note of notes) root.appendChild(note);
+	const rootTop = root.getBoundingClientRect().top;
+	const items = notes
+		.map((note, i) => ({ note, want: anchors[i] ?? 0, height: note.getBoundingClientRect().height }))
+		.sort((a, b) => a.want - b.want);
+
+	// Lay out each page's notes on their own: stack them down from their
+	// highlights, then, from the bottom up, pull back inside the page what ran
+	// past its bottom. Notes that still don't fit (a page with more notes than
+	// it can hold) go whole to the top of the next page rather than being cut.
+	const byPage = new Map<number, typeof items>();
+	for (const item of items) {
+		const page = pageTopOf(item.want);
+		const list = byPage.get(page) ?? [];
+		list.push(item);
+		byPage.set(page, list);
+	}
+	let carry: typeof items = [];
+	let lowest = rootTop;
+	const pages = Array.from(byPage.keys()).sort((a, b) => a - b);
+	for (let p = 0; p < pages.length || carry.length > 0; p++) {
+		const pageTop = pages[p] ?? (pages[pages.length - 1] ?? 0) + (p - pages.length + 1) * pageHeight;
+		// This page's own notes come first; notes carried over from the page
+		// before (already away from their text) take whatever room is left
+		// below them, so the overflow doesn't push this page's notes off too.
+		const list = [...(byPage.get(pageTop) ?? []), ...carry.map((c) => ({ ...c, want: pageTop + pageHeight }))];
+		carry = [];
+		// The next page in this list may be further down; carried notes only
+		// ever go to the page right after.
+		const nextListed = pages[p + 1];
+		if (nextListed !== undefined && nextListed > pageTop + pageHeight + 1) {
+			pages.splice(p + 1, 0, pageTop + pageHeight);
+		}
+		const pageBottom = pageTop + pageHeight;
+		const tops: number[] = [];
+		let floor = pageTop;
+		for (const item of list) {
+			const top = Math.max(item.want, floor);
+			tops.push(top);
+			floor = top + item.height + NOTE_GAP;
+		}
+		let ceiling = pageBottom;
+		for (let i = list.length - 1; i >= 0; i--) {
+			const item = list[i];
+			if (!item) continue;
+			const top = Math.max(pageTop, Math.min(tops[i] ?? pageTop, ceiling - item.height));
+			tops[i] = top;
+			ceiling = top - NOTE_GAP;
+		}
+		let after = pageTop;
+		list.forEach((item, i) => {
+			const top = Math.max(tops[i] ?? pageTop, after);
+			// From the first note that would cross the page bottom on, notes move
+			// on to the next page, in order. A note taller than a page, alone at
+			// the top, stays (it can't fit anywhere).
+			const alone = top === pageTop;
+			if (carry.length > 0 || (top + item.height > pageBottom && !alone)) {
+				carry.push(item);
+				return;
+			}
+			after = top + item.height + NOTE_GAP;
+			lowest = Math.max(lowest, top + item.height);
+			item.note.setCssProps({ "--dc-note-top": `${top - rootTop}px` });
+		});
+	}
+	// Notes are out of the flow, so the document ends with its text; one placed
+	// below that (carried past the last page of text) was cut off. Make room
+	// for it after the text — never inside it.
+	root.setCssProps({ "--dc-notes-bottom": `${lowest - rootTop}px` });
 };
 
 /**
