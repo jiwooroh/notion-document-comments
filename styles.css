@@ -2015,13 +2015,17 @@ body.dc-indicator-tint .doc-comment-card.is-resolved {
 	margin: 0;
 }
 
+/* 1.6em puts a bullet about 9px in from where the comment's plain text
+   starts, with the usual gap before its text. Obsidian's own list rule
+   (padding by --list-indent, ~36px) won over a less specific selector, so
+   this one includes the export container, and sets the variable too. */
 .dc-print-note__text {
-	--list-indent: 0.9em;
+	--list-indent: 1.6em;
 }
-.dc-print-has-notes .dc-print-note__text ul,
-.dc-print-has-notes .dc-print-note__text ol,
-.dc-print-notes .dc-print-note__text ul,
-.dc-print-notes .dc-print-note__text ol {
+.markdown-preview-view.dc-print-has-notes .dc-print-note__text ul,
+.markdown-preview-view.dc-print-has-notes .dc-print-note__text ol,
+.markdown-preview-view .dc-print-notes .dc-print-note__text ul,
+.markdown-preview-view .dc-print-notes .dc-print-note__text ol {
 	margin: 0.15em 0;
 	padding-inline-start: var(--list-indent);
 }
