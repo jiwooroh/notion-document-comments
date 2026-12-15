@@ -83,7 +83,7 @@ Choose how commented text is marked in your notes.
 | Orange | `#EA7701` | `#EE9234` | `#FEE8D4` | `#EE923426` | `#FEE8D4` | `#3D2F21` |
 | Yellow | `#F6C94E` | `#F8D471` | `#FDF4DC` | `#F8D47126` | `#FDF4DC` | `#3E392A` |
 | Green | `#0BB74E` | `#3CC571` | `#D4F0DB` | `#3CC57126` | `#D4F0DB` | `#22372A` |
-| Blue | `#3478F6` | `#5D93F8` | `#E1EBFE` | `#5D93F826` | `#E1EBFE` | `#272F3E` |
+| Blue | `#007AFF` | `#3395FF` | `#D9EBFF` | `#3395FF26` | `#D9EBFF` | `#213040` |
 | Purple | `#7952F1` | `#9475F4` | `#E7E1FA` | `#9475F426` | `#E7E1FA` | `#302B3E` |
 | Pink | `#EC1F66` | `#F04C85` | `#FBD9E4` | `#F04C8526` | `#FBD9E4` | `#3D252D` |
 | Gray | `#A0A0A0` | `#B3B3B3` | `#F0F0F0` | `#B3B3B326` | `#F0F0F0` | `#343434` |
