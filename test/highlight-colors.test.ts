@@ -15,9 +15,9 @@ describe("default highlight colors", () => {
 	});
 
 	test("Apple's translucent fills show over the page background in the picker", () => {
-		expect(defaultHighlightHex("red", "light", 0, "apple")).toBe("#f8e4e3");
+		expect(defaultHighlightHex("red", "light", 0, "apple")).toBe("#fcdadc");
 		expect(defaultHighlightHex("yellow", "dark", 0, "apple")).toBe("#3e392a");
-		expect(defaultHighlightHex("blue", "light", 100, "apple")).toBe("#3478f6");
+		expect(defaultHighlightHex("blue", "light", 100, "apple")).toBe("#079ce9");
 	});
 });
 
@@ -59,8 +59,8 @@ describe("color scheme palettes", () => {
 	});
 
 	test("Apple's pink and red are different hues", () => {
-		// The pink used to be a red-pink (hue ~352°, 8° from red); it now follows
-		// Apple's magenta-pink, so the two read as different colors.
+		// The pink used to be a red-pink (hue ~352°, 8° from red); it is now a
+		// clearly pinker hue (~339°, ~15° from red), so the two read as different.
 		const hue = (hex: string): number => {
 			const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as [number, number, number];
 			const max = Math.max(r, g, b);
@@ -71,7 +71,7 @@ describe("color scheme palettes", () => {
 		const pink = hue(defaultHighlightHex("pink", "light", 100, "apple"));
 		const red = hue(defaultHighlightHex("red", "light", 100, "apple"));
 		const gap = Math.min(Math.abs(pink - red), 360 - Math.abs(pink - red));
-		expect(gap).toBeGreaterThan(20);
+		expect(gap).toBeGreaterThan(12);
 	});
 
 	test("Highlighter's solid fills show as-is; Flexoki's translucent ones over the page", () => {

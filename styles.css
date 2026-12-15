@@ -117,53 +117,53 @@ body.theme-dark {
 }
 /* "Apple" color scheme (Settings → Color scheme; applyColorScheme() in
    highlight-colors.ts sets the body class). Same roles as Notion's: *-pale is
-   the "BG only" fill — translucent, so the page shows through — and *-border
-   the "Text only" color. `body.dc-scheme-apple` follows body.theme-dark in
+   the fill — solid and light on a light theme, translucent on a dark one —
+   and *-border the text color. `body.dc-scheme-apple` follows body.theme-dark in
    source order, so it beats the Notion dark palette at equal specificity; its
    own dark block adds .theme-dark and wins on specificity. */
 body.dc-scheme-apple {
-	--dc-hl-gray-pale: #98989826;
-	--dc-hl-gray-border: #989898;
-	--dc-hl-brown-pale: #A8845726;
-	--dc-hl-brown-border: #A88457;
-	--dc-hl-orange-pale: #E8883A26;
-	--dc-hl-orange-border: #E8883A;
-	--dc-hl-yellow-pale: #F6C94E33;
+	--dc-hl-gray-pale: #F0F0F0;
+	--dc-hl-gray-border: #A0A0A0;
+	--dc-hl-brown-pale: #E7E0DE;
+	--dc-hl-brown-border: #795749;
+	--dc-hl-orange-pale: #FEE8D4;
+	--dc-hl-orange-border: #EA7701;
+	--dc-hl-yellow-pale: #FDF4DC;
 	--dc-hl-yellow-border: #F6C94E;
-	--dc-hl-green-pale: #78B85626;
-	--dc-hl-green-border: #78B856;
-	--dc-hl-blue-pale: #3478F626;
-	--dc-hl-blue-border: #3478F6;
-	--dc-hl-purple-pale: #8A429226;
-	--dc-hl-purple-border: #8A4292;
-	--dc-hl-pink-pale: #E45C9C26;
-	--dc-hl-pink-border: #E45C9C;
-	--dc-hl-red-pale: #CE474526;
-	--dc-hl-red-border: #CE4745;
+	--dc-hl-green-pale: #D4F0DB;
+	--dc-hl-green-border: #0BB74E;
+	--dc-hl-blue-pale: #D1F0F8;
+	--dc-hl-blue-border: #079CE9;
+	--dc-hl-purple-pale: #E7E1FA;
+	--dc-hl-purple-border: #7952F1;
+	--dc-hl-pink-pale: #FBD9E4;
+	--dc-hl-pink-border: #EC1F66;
+	--dc-hl-red-pale: #FCDADC;
+	--dc-hl-red-border: #E93245;
 }
 body.dc-scheme-apple.theme-dark {
-	--dc-hl-gray-pale: #ADADAD26;
-	--dc-hl-gray-border: #ADADAD;
-	--dc-hl-brown-pale: #B89A7526;
-	--dc-hl-brown-border: #B89A75;
-	--dc-hl-orange-pale: #EDA06126;
-	--dc-hl-orange-border: #EDA061;
+	--dc-hl-gray-pale: #B3B3B326;
+	--dc-hl-gray-border: #B3B3B3;
+	--dc-hl-brown-pale: #94796D26;
+	--dc-hl-brown-border: #94796D;
+	--dc-hl-orange-pale: #EE923426;
+	--dc-hl-orange-border: #EE9234;
 	--dc-hl-yellow-pale: #F8D47126;
 	--dc-hl-yellow-border: #F8D471;
-	--dc-hl-green-pale: #93C67826;
-	--dc-hl-green-border: #93C678;
-	--dc-hl-blue-pale: #5D93F826;
-	--dc-hl-blue-border: #5D93F8;
-	--dc-hl-purple-pale: #A168A826;
-	--dc-hl-purple-border: #A168A8;
-	--dc-hl-pink-pale: #E97DB026;
-	--dc-hl-pink-border: #E97DB0;
-	--dc-hl-red-pale: #D86C6A26;
-	--dc-hl-red-border: #D86C6A;
+	--dc-hl-green-pale: #3CC57126;
+	--dc-hl-green-border: #3CC571;
+	--dc-hl-blue-pale: #39B0ED26;
+	--dc-hl-blue-border: #39B0ED;
+	--dc-hl-purple-pale: #9475F426;
+	--dc-hl-purple-border: #9475F4;
+	--dc-hl-pink-pale: #F04C8526;
+	--dc-hl-pink-border: #F04C85;
+	--dc-hl-red-pale: #ED5B6A26;
+	--dc-hl-red-border: #ED5B6A;
 }
 /* Flexoki, Catppuccin and Highlighter color schemes: same roles and the same
    light/dark pattern as Apple above. Flexoki and Catppuccin fills are
-   translucent like Apple's; Highlighter's are solid, marker-like fills. */
+   translucent; Highlighter's are solid, marker-like fills. */
 body.dc-scheme-flexoki {
 	--dc-hl-gray-pale: #6F6E6926;
 	--dc-hl-gray-border: #6F6E69;
@@ -1802,15 +1802,10 @@ body.dc-hide-author .dc-entry__author {
    comment's highlight on its card — margin and sidebar alike — so you can tell
    which card belongs to which text. `--dc-highlight-border` is the comment's own
    color (see the .dc-color-* rules) or the default highlight color. */
-/* The line / dot color: the comment's color, lightened toward the page on a
-   light theme so it reads as a soft accent rather than a dark rule. On a dark
-   theme the color is used at full strength — mixing toward the dark page (or
-   letting it show through) would make it dimmer, not lighter. Defined on the
-   card itself, where the comment's own --dc-highlight-border is set. */
+/* The line / dot color: exactly the comment's color, at full strength.
+   Defined on the card itself, where the comment's own --dc-highlight-border
+   is set. */
 .doc-comment-card {
-	--dc-indicator-color: color-mix(in srgb, var(--dc-highlight-border) 55%, var(--background-primary));
-}
-body.theme-dark .doc-comment-card {
 	--dc-indicator-color: var(--dc-highlight-border);
 }
 body.dc-indicator-dot .doc-comment-card::before {

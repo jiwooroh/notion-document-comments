@@ -5,7 +5,8 @@ matching the pushed tag as that GitHub release's notes, so add an entry here bef
 
 ## Unreleased
 
-- **Apple color scheme:** colors updated to Apple's own palette, so pink (now a magenta-pink) is clearly different from red; blue, purple, orange, yellow, green, and gray change slightly too. Brown is unchanged. The README's Apple table lists the new values.
+- **Apple color scheme:** new colors with solid, light highlight fills (no longer translucent on a light theme), and a pink that's clearly different from red. Blue is a sky blue, purple a violet; the README lists every color code.
+- **Card indicator:** the colored line or dot on each comment card is the comment's own color again, at full strength.
 
 ## 0.4.0
 

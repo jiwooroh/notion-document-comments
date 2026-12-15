@@ -228,7 +228,7 @@ const SETTING_META: ReadonlyArray<{
 	{
 		key: "colorScheme",
 		name: "Color scheme",
-		desc: "Palette for the 9 highlight and text colors: Notion (soft, solid fills), Apple (bright colors with translucent fills), Flexoki (muted, ink-like colors), Catppuccin (pastel colors), or Highlighter (bright, solid marker colors).",
+		desc: "Palette for the 9 highlight and text colors: Notion (soft, solid fills), Apple (bright colors with light, solid fills), Flexoki (muted, ink-like colors), Catppuccin (pastel colors), or Highlighter (bright, solid marker colors).",
 		aliases: ["palette", "notion colors", "apple colors", "flexoki", "catppuccin", "highlighter", "theme colors"],
 		control: { type: "dropdown", options: COLOR_SCHEME_OPTIONS },
 	},
