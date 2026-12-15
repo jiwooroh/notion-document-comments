@@ -101,7 +101,7 @@ const PALETTES: Record<ColorScheme, Palette> = {
 		orange: { light: { bg: "#FEE8D4", fg: "#EA7701" }, dark: { bg: "#EE923426", fg: "#EE9234" } },
 		yellow: { light: { bg: "#FDF4DC", fg: "#F6C94E" }, dark: { bg: "#F8D47126", fg: "#F8D471" } },
 		green: { light: { bg: "#D4F0DB", fg: "#0BB74E" }, dark: { bg: "#3CC57126", fg: "#3CC571" } },
-		blue: { light: { bg: "#D1F0F8", fg: "#079CE9" }, dark: { bg: "#39B0ED26", fg: "#39B0ED" } },
+		blue: { light: { bg: "#E1EBFE", fg: "#3478F6" }, dark: { bg: "#5D93F826", fg: "#5D93F8" } },
 		purple: { light: { bg: "#E7E1FA", fg: "#7952F1" }, dark: { bg: "#9475F426", fg: "#9475F4" } },
 		pink: { light: { bg: "#FBD9E4", fg: "#EC1F66" }, dark: { bg: "#F04C8526", fg: "#F04C85" } },
 		red: { light: { bg: "#FCDADC", fg: "#E93245" }, dark: { bg: "#ED5B6A26", fg: "#ED5B6A" } },

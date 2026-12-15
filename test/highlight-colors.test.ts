@@ -17,7 +17,7 @@ describe("default highlight colors", () => {
 	test("Apple's translucent fills show over the page background in the picker", () => {
 		expect(defaultHighlightHex("red", "light", 0, "apple")).toBe("#fcdadc");
 		expect(defaultHighlightHex("yellow", "dark", 0, "apple")).toBe("#3e392a");
-		expect(defaultHighlightHex("blue", "light", 100, "apple")).toBe("#079ce9");
+		expect(defaultHighlightHex("blue", "light", 100, "apple")).toBe("#3478f6");
 	});
 });
 
