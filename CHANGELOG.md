@@ -5,6 +5,8 @@ matching the pushed tag as that GitHub release's notes, so add an entry here bef
 
 ## Unreleased
 
+- **Apple color scheme:** colors updated to Apple's own palette, so pink (now a magenta-pink) is clearly different from red; blue, purple, orange, yellow, green, and gray change slightly too. Brown is unchanged. The README's Apple table lists the new values.
+
 ## 0.4.0
 
 - **Suggestions on/off:** a new **Suggestions** setting turns the suggestion features off. While it's off, Suggesting mode is unavailable (typing always edits directly), and its status bar item, ribbon button, and commands are hidden. Suggestions already in your notes still show and can be accepted or rejected from their cards.
