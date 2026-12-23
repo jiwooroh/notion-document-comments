@@ -3,7 +3,10 @@
 All notable changes to **Document Comments**. The release workflow uses the section
 matching the pushed tag as that GitHub release's notes, so add an entry here before tagging.
 
-## Unreleased
+## 0.4.1
+
+- **Apple color scheme:** new colors with solid, light highlight fills (no longer translucent on a light theme), and a pink that's clearly different from red. Blue is Apple's system blue, purple a violet; the README lists every color code.
+- **Card indicator:** the colored line or dot on each comment card is the comment's own color again, at full strength.
 
 ## 0.4.0
 

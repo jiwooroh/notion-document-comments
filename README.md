@@ -48,7 +48,7 @@ Select text while you write or edit a comment, and a small toolbar appears above
 
 Choose how commented text is marked in your notes.
 
-- **Color scheme**: **Notion** (soft, solid fills), **Apple** (bright Apple-style colors with translucent fills), **Flexoki** (muted, ink-like colors), **Catppuccin** (pastel colors), or **Highlighter** (bright, solid marker colors). Each has separate light and dark palettes and also sets the text colors in the comment toolbar.
+- **Color scheme**: **Notion** (soft, solid fills), **Apple** (bright colors with light, solid fills), **Flexoki** (muted, ink-like colors), **Catppuccin** (pastel colors), or **Highlighter** (bright, solid marker colors). Each has separate light and dark palettes and also sets the text colors in the comment toolbar.
 - **Highlight color**: your theme's highlight color, or one of the scheme's 9 colors (yellow, green, blue, purple, pink, red, orange, brown, gray).
 - **Highlight intensity**: 0% (the default) is Notion's exact color. Raise it to make every highlight bolder.
 - **Custom colors**: pick your own hex value for each color, separately for light and dark themes. Each picker shows the default until you change it; ↺ resets it.
@@ -58,7 +58,7 @@ Choose how commented text is marked in your notes.
 <details>
 <summary>Color codes for every scheme</summary>
 
-**Text** colors the underline, hover tint, and colored comment text. **Highlight** is the fill behind commented text (at 0% intensity). Apple's highlights are translucent: the last two digits are opacity (`26` = 15%, `33` = 20%). For text + background, use a color's text value on its own highlight, for example `#EC1313` on `#EC131326`. "What you see" is that translucent highlight over a white (light) or dark page.
+**Text** colors the underline, hover tint, and colored comment text. **Highlight** is the fill behind commented text (at 0% intensity). Some highlights are translucent (Apple's on a dark theme, Flexoki's, Catppuccin's): the last two digits are opacity (`26` = 15%, `33` = 20%). For text + background, use a color's text value on its own highlight, for example `#E93245` on `#FCDADC`. "What you see" is the highlight over a white (light) or dark page.
 
 ##### Notion
 
@@ -79,15 +79,15 @@ Choose how commented text is marked in your notes.
 
 | Color | Text: light | Text: dark | Highlight: light | Highlight: dark | Light: what you see | Dark: what you see |
 |---|---|---|---|---|---|---|
-| Red | `#EC1313` | `#F23636` | `#EC131326` | `#F2363626` | `#FCDCDC` | `#3E2222` |
-| Orange | `#F09343` | `#F09748` | `#F0934326` | `#F0974826` | `#FDEFE3` | `#3D3024` |
-| Yellow | `#F5BA0A` | `#F7CB3B` | `#F5BA0A33` | `#F7CB3B26` | `#FDF1CE` | `#3E3822` |
-| Green | `#5AC5B3` | `#63D7C3` | `#5AC5B326` | `#63D7C326` | `#E6F6F4` | `#283A37` |
-| Blue | `#3B86F7` | `#3F8FF7` | `#3B86F726` | `#3F8FF726` | `#E2EDFE` | `#232F3E` |
-| Purple | `#BB3ED9` | `#CA43EA` | `#BB3ED926` | `#CA43EA26` | `#F5E2F9` | `#38243C` |
-| Pink | `#EB445A` | `#EB4B63` | `#EB445A26` | `#EB4B6326` | `#FCE3E6` | `#3D2528` |
-| Gray | `#8A8A93` | `#9898A0` | `#8A8A9326` | `#9898A026` | `#EEEEEF` | `#303031` |
-| Brown | `#A88457` | `#B89A75` | `#A8845726` | `#B89A7526` | `#F2EDE6` | `#35302B` |
+| Red | `#E93245` | `#ED5B6A` | `#FCDADC` | `#ED5B6A26` | `#FCDADC` | `#3D2729` |
+| Orange | `#EA7701` | `#EE9234` | `#FEE8D4` | `#EE923426` | `#FEE8D4` | `#3D2F21` |
+| Yellow | `#F6C94E` | `#F8D471` | `#FDF4DC` | `#F8D47126` | `#FDF4DC` | `#3E392A` |
+| Green | `#0BB74E` | `#3CC571` | `#D4F0DB` | `#3CC57126` | `#D4F0DB` | `#22372A` |
+| Blue | `#007AFF` | `#3395FF` | `#D9EBFF` | `#3395FF26` | `#D9EBFF` | `#213040` |
+| Purple | `#7952F1` | `#9475F4` | `#E7E1FA` | `#9475F426` | `#E7E1FA` | `#302B3E` |
+| Pink | `#EC1F66` | `#F04C85` | `#FBD9E4` | `#F04C8526` | `#FBD9E4` | `#3D252D` |
+| Gray | `#A0A0A0` | `#B3B3B3` | `#F0F0F0` | `#B3B3B326` | `#F0F0F0` | `#343434` |
+| Brown | `#795749` | `#94796D` | `#E7E0DE` | `#94796D26` | `#E7E0DE` | `#302C2A` |
 | Default | theme text | theme text | theme highlight | theme highlight | theme highlight | theme highlight |
 
 ##### Flexoki

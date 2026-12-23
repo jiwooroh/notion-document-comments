@@ -81,8 +81,8 @@ type Palette = Record<string, Record<"light" | "dark", Swatch>>;
 /** Each scheme's palette per theme: `bg` is the highlight fill, `fg` the text
  *  tone (underline, hover, colored comment text). Mirrors the --dc-hl-<id>-pale
  *  / -border values in styles.css — keep the two in sync. Used to show each
- *  color's default in the settings color pickers. Apple's, Flexoki's and
- *  Catppuccin's fills are translucent (#RRGGBBAA). */
+ *  color's default in the settings color pickers. Flexoki's, Catppuccin's and
+ *  Apple's dark fills are translucent (#RRGGBBAA). */
 const PALETTES: Record<ColorScheme, Palette> = {
 	notion: {
 		gray: { light: { bg: "#F1F1EF", fg: "#787774" }, dark: { bg: "#2F2F2F", fg: "#9B9B9B" } },
@@ -96,15 +96,15 @@ const PALETTES: Record<ColorScheme, Palette> = {
 		red: { light: { bg: "#FAECEC", fg: "#C4554D" }, dark: { bg: "#4D302B", fg: "#CF5D57" } },
 	},
 	apple: {
-		gray: { light: { bg: "#8A8A9326", fg: "#8A8A93" }, dark: { bg: "#9898A026", fg: "#9898A0" } },
-		brown: { light: { bg: "#A8845726", fg: "#A88457" }, dark: { bg: "#B89A7526", fg: "#B89A75" } },
-		orange: { light: { bg: "#F0934326", fg: "#F09343" }, dark: { bg: "#F0974826", fg: "#F09748" } },
-		yellow: { light: { bg: "#F5BA0A33", fg: "#F5BA0A" }, dark: { bg: "#F7CB3B26", fg: "#F7CB3B" } },
-		green: { light: { bg: "#5AC5B326", fg: "#5AC5B3" }, dark: { bg: "#63D7C326", fg: "#63D7C3" } },
-		blue: { light: { bg: "#3B86F726", fg: "#3B86F7" }, dark: { bg: "#3F8FF726", fg: "#3F8FF7" } },
-		purple: { light: { bg: "#BB3ED926", fg: "#BB3ED9" }, dark: { bg: "#CA43EA26", fg: "#CA43EA" } },
-		pink: { light: { bg: "#EB445A26", fg: "#EB445A" }, dark: { bg: "#EB4B6326", fg: "#EB4B63" } },
-		red: { light: { bg: "#EC131326", fg: "#EC1313" }, dark: { bg: "#F2363626", fg: "#F23636" } },
+		gray: { light: { bg: "#F0F0F0", fg: "#A0A0A0" }, dark: { bg: "#B3B3B326", fg: "#B3B3B3" } },
+		brown: { light: { bg: "#E7E0DE", fg: "#795749" }, dark: { bg: "#94796D26", fg: "#94796D" } },
+		orange: { light: { bg: "#FEE8D4", fg: "#EA7701" }, dark: { bg: "#EE923426", fg: "#EE9234" } },
+		yellow: { light: { bg: "#FDF4DC", fg: "#F6C94E" }, dark: { bg: "#F8D47126", fg: "#F8D471" } },
+		green: { light: { bg: "#D4F0DB", fg: "#0BB74E" }, dark: { bg: "#3CC57126", fg: "#3CC571" } },
+		blue: { light: { bg: "#D9EBFF", fg: "#007AFF" }, dark: { bg: "#3395FF26", fg: "#3395FF" } },
+		purple: { light: { bg: "#E7E1FA", fg: "#7952F1" }, dark: { bg: "#9475F426", fg: "#9475F4" } },
+		pink: { light: { bg: "#FBD9E4", fg: "#EC1F66" }, dark: { bg: "#F04C8526", fg: "#F04C85" } },
+		red: { light: { bg: "#FCDADC", fg: "#E93245" }, dark: { bg: "#ED5B6A26", fg: "#ED5B6A" } },
 	},
 	flexoki: {
 		gray: { light: { bg: "#6F6E6926", fg: "#6F6E69" }, dark: { bg: "#87858026", fg: "#878580" } },
