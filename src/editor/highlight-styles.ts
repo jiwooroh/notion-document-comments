@@ -1,34 +1,24 @@
-import { HIGHLIGHT_RULES } from "./highlight-rules";
+// Chromium restyles the whole editor far more slowly for every ::highlight()
+// rule that can match, even when its highlight doesn't exist. styles.css gates
+// each rule with a body class, dc-hl--<name>; this keeps those classes in step
+// with the highlights actually registered in the document's window.
+const PREFIXES = ["notion-style-comments-table", "nsc-html-"];
+const CLASS_PREFIX = "dc-hl--";
+const applied = new WeakMap<Document, Set<string>>();
 
-// Chromium can restyle the whole editor for every custom highlight selector,
-// even if its highlight does not exist. Keep only currently registered names.
-const styles = new WeakMap<Document, { element: HTMLStyleElement; signature: string }>();
-
-export const cssForHighlights = (names: ReadonlySet<string>): string =>
-	HIGHLIGHT_RULES.filter((rule) => rule.names.some((name) => names.has(name)))
-		.map((rule) => rule.css)
-		.join("\n");
+export const highlightClass = (name: string): string => CLASS_PREFIX + name;
 
 export const syncHighlightStyles = (doc: Document): void => {
 	const registry = doc.defaultView?.CSS?.highlights;
-	if (!registry) return;
+	const body = doc.body;
+	if (!registry || !body) return;
 	const names = new Set<string>();
 	for (const name of registry.keys()) {
-		if (name.startsWith("notion-style-comments-table") || name.startsWith("nsc-html-")) names.add(name);
+		if (PREFIXES.some((prefix) => name.startsWith(prefix))) names.add(name);
 	}
-	const signature = [...names].sort().join("|");
-	const existing = styles.get(doc);
-	if (existing?.signature === signature) return;
-	if (names.size === 0) {
-		existing?.element.remove();
-		styles.delete(doc);
-		return;
-	}
-	const element = existing?.element ?? doc.createElement("style");
-	if (!existing) {
-		element.dataset.nscDynamicHighlights = "true";
-		doc.head.appendChild(element);
-	}
-	element.textContent = cssForHighlights(names);
-	styles.set(doc, { element, signature });
+	const previous = applied.get(doc) ?? new Set<string>();
+	for (const name of previous) if (!names.has(name)) body.removeClass(highlightClass(name));
+	for (const name of names) if (!previous.has(name)) body.addClass(highlightClass(name));
+	if (names.size === 0) applied.delete(doc);
+	else applied.set(doc, names);
 };

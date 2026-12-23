@@ -1,35 +1,65 @@
 // @vitest-environment happy-dom
+import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
-import { cssForHighlights, syncHighlightStyles } from "../src/editor/highlight-styles";
+import { highlightClass, syncHighlightStyles } from "../src/editor/highlight-styles";
 
-describe("on-demand highlight styles", () => {
-	test("does not install highlight selectors when none are registered", () => {
-		expect(cssForHighlights(new Set())).toBe("");
-	});
-	test("keeps all table styles without unrelated html colors", () => {
-		const css = cssForHighlights(new Set(["notion-style-comments-table"]));
-		expect(css).toContain("::highlight(notion-style-comments-table)");
-		expect(css).not.toContain("::highlight(nsc-html-red-default)");
-	});
-	test("includes grouped rules for a registered selector", () => {
-		const css = cssForHighlights(new Set(["nsc-html-red-highlight"]));
-		expect(css).toContain("::highlight(nsc-html-red-highlight)");
-		expect(css).not.toContain("::highlight(nsc-html-blue-highlight)");
-	});
-	test("installs and removes styles as the document registry changes", () => {
+// Obsidian adds addClass/removeClass to every element; happy-dom doesn't have them.
+const proto = HTMLElement.prototype as unknown as {
+	addClass: (c: string) => void;
+	removeClass: (c: string) => void;
+};
+proto.addClass = function (this: HTMLElement, c: string) {
+	this.classList.add(c);
+};
+proto.removeClass = function (this: HTMLElement, c: string) {
+	this.classList.remove(c);
+};
+
+const docWith = (names: Map<string, unknown>): Document => {
+	const doc = document.implementation.createHTMLDocument("highlight test");
+	Object.defineProperty(doc, "defaultView", { value: { CSS: { highlights: names } } });
+	return doc;
+};
+
+describe("highlight rule gating", () => {
+	test("sets a body class only for registered comment highlights", () => {
 		const names = new Map<string, unknown>();
-		const doc = document.implementation.createHTMLDocument("highlight test");
-		Object.defineProperty(doc, "defaultView", { value: { CSS: { highlights: names } } });
+		const doc = docWith(names);
 		syncHighlightStyles(doc);
-		expect(doc.head.querySelector("style")).toBeNull();
+		expect(doc.body.className).toBe("");
 		names.set("nsc-html-red-highlight", {});
+		names.set("notion-style-comments-table", {});
+		names.set("someone-elses-highlight", {});
 		syncHighlightStyles(doc);
-		const style = doc.head.querySelector("style");
-		expect(style?.textContent).toContain("::highlight(nsc-html-red-highlight)");
-		syncHighlightStyles(doc);
-		expect(doc.head.querySelectorAll("style")).toHaveLength(1);
+		expect([...doc.body.classList].sort()).toEqual([
+			highlightClass("notion-style-comments-table"),
+			highlightClass("nsc-html-red-highlight"),
+		]);
 		names.delete("nsc-html-red-highlight");
 		syncHighlightStyles(doc);
-		expect(doc.head.querySelector("style")).toBeNull();
+		expect([...doc.body.classList]).toEqual([highlightClass("notion-style-comments-table")]);
+		names.clear();
+		syncHighlightStyles(doc);
+		expect(doc.body.className).toBe("");
+	});
+
+	test("leaves the body's other classes alone", () => {
+		const names = new Map<string, unknown>([["nsc-html-blue-both", {}]]);
+		const doc = docWith(names);
+		doc.body.classList.add("theme-dark");
+		syncHighlightStyles(doc);
+		names.clear();
+		syncHighlightStyles(doc);
+		expect([...doc.body.classList]).toEqual(["theme-dark"]);
+	});
+
+	test("every ::highlight() rule in styles.css is gated by its own name", () => {
+		const css = readFileSync("styles.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+		const selectors = css.match(/[^{},]*::highlight\([^)]*\)/g) ?? [];
+		expect(selectors.length).toBeGreaterThan(90);
+		for (const selector of selectors) {
+			const name = /::highlight\(([^)]*)\)/.exec(selector)?.[1] ?? "";
+			expect(selector.trim()).toMatch(new RegExp(`^body(\\.[\\w-]+)*\\.${highlightClass(name)} ::highlight`));
+		}
 	});
 });
